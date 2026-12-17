@@ -1,0 +1,118 @@
+---
+import PolicyPage from '../../../components/policy-page.astro';
+---
+
+<PolicyPage
+  lang="en"
+  title="Privacy Policy – Arcana Clarity"
+  description="How the Arcana Clarity Android app handles your data."
+  alternateHref="/arcana-clarity/privacy/"
+  alternateLang="cs"
+  alternateLabel="Česká verze"
+>
+  <h1>Privacy Policy – Arcana Clarity</h1>
+  <p class="meta">Effective from 17 December 2026</p>
+
+  <p>
+    Arcana Clarity is a tarot app for Android. It works without an account or
+    registration and computes readings on your device. The app contains no ads,
+    no analytics and no third-party tracking tools.
+  </p>
+
+  <h2>Who is responsible</h2>
+  <p>
+    The controller is Jan Čejka, the developer of the app. Contact for any
+    privacy question: <a href="mailto:dev@jancejka.cz">dev@jancejka.cz</a>.
+  </p>
+
+  <h2>Data that stays on your device</h2>
+  <ul>
+    <li>
+      <strong>Reading history</strong>: questions, drawn cards, their meanings
+      and offline or AI interpretations, stored in the app's internal database.
+    </li>
+    <li>
+      <strong>Settings</strong>: language, reading options, the selected AI
+      provider, server address and model.
+    </li>
+    <li>
+      <strong>API keys</strong> for AI services, stored encrypted with the
+      Android Keystore.
+    </li>
+    <li>
+      <strong>Imported card decks</strong> that you choose yourself.
+    </li>
+  </ul>
+  <p>
+    We have no access to this data. The app excludes it from Android system
+    backup and device-to-device transfer. You can delete it by clearing the
+    app's data or uninstalling the app. Journal exports, encrypted backups,
+    PDFs and shared readings are always created by you, and you decide where
+    the file is saved or who receives it.
+  </p>
+
+  <h2>Optional AI interpretation</h2>
+  <p>
+    Basic readings work offline. If you turn on AI interpretation and provide
+    access to a provider (OpenRouter, OpenAI, your own Ollama server or another
+    compatible server), the app sends it, after your confirmation, <strong>your
+    question, the positions and names of the cards, their orientation and
+    meanings</strong>. Before each request the app shows what is sent and to whom.
+  </p>
+  <p>
+    The request goes directly from your device to the provider you selected.
+    We do not receive this data. Its processing is governed by the terms and
+    privacy policy of that provider, with whom you have your own agreement.
+    Please do not include sensitive personal information in your question.
+  </p>
+
+  <h2>Reporting inappropriate AI output</h2>
+  <p>
+    You can report inappropriate AI output in the app. Only what you confirm is
+    sent: <strong>the report category, the provider and model, the app version
+    and an optional comment</strong> you write yourself. Your question, cards
+    and interpretation text are never attached. Reports are received by
+    <code>app-reporting.rebma.cz</code>, a server we operate. The server
+    technically processes your device's IP address when receiving a report.
+  </p>
+  <p>
+    We use reports only to review and improve AI output and to comply with the
+    Google Play policy on AI-generated content (legitimate interest under
+    Article 6(1)(f) GDPR). We keep them for <strong>90 days</strong> and then
+    delete them. We do not sell or share them.
+  </p>
+
+  <h2>Arcana Pro purchase</h2>
+  <p>
+    Payments for Arcana Pro are processed by Google Play. We do not see your
+    payment details. The app only checks with Google Play whether the purchase
+    is valid and briefly remembers on the device that Pro features are unlocked.
+  </p>
+
+  <h2>Google Play</h2>
+  <p>
+    When you download the app or make a purchase, Google processes data under
+    its own <a href="https://policies.google.com/privacy">privacy policy</a>.
+    Google Play may provide us with aggregated statistics and crash reports if
+    you have enabled sharing of diagnostics on your device.
+  </p>
+
+  <h2>Children</h2>
+  <p>The app is not intended for children and we do not knowingly collect data from children.</p>
+
+  <h2>Your rights</h2>
+  <p>
+    Regarding reports you sent us, you have the right to access, rectification,
+    erasure, restriction of processing and to object. Just write to
+    <a href="mailto:dev@jancejka.cz">dev@jancejka.cz</a>. Reports contain no
+    name or account, so the time of sending and the app version help us find
+    them. You may lodge a complaint with the Czech Office for Personal Data
+    Protection (<a href="https://uoou.gov.cz/en">uoou.gov.cz</a>).
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    If the way we handle data changes, we will update this page and the
+    effective date above.
+  </p>
+</PolicyPage>

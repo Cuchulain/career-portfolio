@@ -1,0 +1,118 @@
+---
+import PolicyPage from '../../../components/policy-page.astro';
+---
+
+<PolicyPage
+  lang="cs"
+  title="Zásady ochrany osobních údajů – Arcana Clarity"
+  description="Jak aplikace Arcana Clarity pro Android zachází s vašimi údaji."
+  alternateHref="/arcana-clarity/privacy/en/"
+  alternateLang="en"
+  alternateLabel="English version"
+>
+  <h1>Zásady ochrany osobních údajů – Arcana Clarity</h1>
+  <p class="meta">Platné od 17. 12. 2026</p>
+
+  <p>
+    Arcana Clarity je tarotová aplikace pro Android. Funguje bez účtu a bez
+    registrace a výklady počítá přímo v zařízení. Aplikace neobsahuje reklamy,
+    analytiku ani sledovací nástroje třetích stran.
+  </p>
+
+  <h2>Kdo za aplikaci odpovídá</h2>
+  <p>
+    Správcem je Jan Čejka, vývojář aplikace. Kontakt pro všechny dotazy
+    k ochraně údajů: <a href="mailto:dev@jancejka.cz">dev@jancejka.cz</a>.
+  </p>
+
+  <h2>Údaje, které zůstávají jen ve vašem zařízení</h2>
+  <ul>
+    <li>
+      <strong>Historie výkladů</strong>: otázky, tažené karty, jejich významy
+      a offline i AI výklady. Ukládají se v interní databázi aplikace.
+    </li>
+    <li>
+      <strong>Nastavení</strong>: jazyk, volby výkladu, zvolený AI poskytovatel,
+      adresa serveru a model.
+    </li>
+    <li>
+      <strong>API klíče</strong> k AI službám: uložené šifrovaně pomocí
+      Android Keystore.
+    </li>
+    <li>
+      <strong>Importované sady karet</strong>, které sami vyberete.
+    </li>
+  </ul>
+  <p>
+    Tato data nemáme k dispozici. Aplikace je nezahrnuje do systémové zálohy
+    Androidu ani do přenosu mezi zařízeními. Smažete je vymazáním dat aplikace
+    nebo jejím odinstalováním. Export deníku, šifrovanou zálohu, PDF a sdílení
+    výkladu vytváříte vždy sami a sami určujete, kam se soubor uloží nebo komu
+    se pošle.
+  </p>
+
+  <h2>Volitelný AI výklad</h2>
+  <p>
+    Základní výklad funguje offline. Pokud si sami zapnete AI výklad a zadáte
+    přístup k poskytovateli (OpenRouter, OpenAI, vlastní server Ollama nebo
+    jiný kompatibilní server), aplikace mu po vašem potvrzení odešle
+    <strong>otázku, pozice a názvy karet, jejich orientaci a významy</strong>.
+    Před každým odesláním vám aplikace ukáže, co a komu odchází.
+  </p>
+  <p>
+    Požadavek jde přímo z vašeho zařízení k poskytovateli, kterého jste si
+    zvolili. My tato data nedostáváme. Jejich zpracování se řídí podmínkami
+    a zásadami daného poskytovatele, se kterým máte vlastní smluvní vztah.
+    Do otázky proto nepište citlivé osobní údaje.
+  </p>
+
+  <h2>Nahlášení nevhodného AI výstupu</h2>
+  <p>
+    Nevhodný AI výstup můžete nahlásit přímo v aplikaci. Odešle se jen to, co
+    potvrdíte: <strong>kategorie hlášení, poskytovatel a model, verze aplikace
+    a případný komentář</strong>, který sami napíšete. Otázka, karty ani text
+    výkladu se nepřikládají. Hlášení přijímá server
+    <code>app-reporting.rebma.cz</code>, který provozujeme my. Server při
+    přijetí technicky zpracovává IP adresu zařízení.
+  </p>
+  <p>
+    Hlášení používáme jen k prověření a zlepšení AI výstupů a k plnění
+    pravidel Google Play pro obsah generovaný AI (oprávněný zájem podle
+    čl. 6 odst. 1 písm. f) GDPR). Uchováváme je <strong>90 dní</strong>
+    a potom je mažeme. Nikomu je neprodáváme ani nepředáváme.
+  </p>
+
+  <h2>Nákup Arcana Pro</h2>
+  <p>
+    Platbu za Arcana Pro zpracovává Google Play. Platební údaje nevidíme.
+    Aplikace se u Google Play jen ověřuje, zda je nákup platný, a v zařízení si
+    krátce pamatuje, že máte Pro funkce odemčené.
+  </p>
+
+  <h2>Google Play</h2>
+  <p>
+    Při stažení aplikace a nákupu zpracovává údaje Google podle svých
+    <a href="https://policies.google.com/privacy">zásad ochrany soukromí</a>.
+    Google Play nám může poskytnout anonymizované souhrnné statistiky
+    a hlášení o pádech aplikace, pokud jste je povolili ve svém zařízení.
+  </p>
+
+  <h2>Děti</h2>
+  <p>Aplikace není určena dětem a vědomě od dětí žádné údaje nesbíráme.</p>
+
+  <h2>Vaše práva</h2>
+  <p>
+    Ohledně hlášení, která jste nám poslali, máte právo na přístup, opravu,
+    výmaz, omezení zpracování a vznést námitku. Stačí napsat na
+    <a href="mailto:dev@jancejka.cz">dev@jancejka.cz</a>. Hlášení neobsahují
+    jméno ani účet, proto nám pro dohledání pomůže čas odeslání a verze
+    aplikace. Stížnost můžete podat u Úřadu pro ochranu osobních údajů
+    (<a href="https://uoou.gov.cz">uoou.gov.cz</a>).
+  </p>
+
+  <h2>Změny zásad</h2>
+  <p>
+    Pokud se způsob zacházení s údaji změní, aktualizujeme tuto stránku
+    a datum platnosti nahoře.
+  </p>
+</PolicyPage>

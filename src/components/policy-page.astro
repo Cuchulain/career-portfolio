@@ -1,0 +1,54 @@
+---
+// Samostatná textová stránka (zásady aplikací). Záměrně bez hlavního Layoutu:
+// bez animací, analytiky a s vlastním atributem lang pro každou jazykovou verzi.
+interface Props {
+  lang: 'cs' | 'en';
+  title: string;
+  description: string;
+  alternateHref: string;
+  alternateLang: 'cs' | 'en';
+  alternateLabel: string;
+}
+
+const { lang, title, description, alternateHref, alternateLang, alternateLabel } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternate = new URL(alternateHref, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={alternateLang} href={alternate} />
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        background: Canvas;
+        color: CanvasText;
+      }
+      main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+      h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.25rem; }
+      h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+      p, li { margin: 0.5rem 0; }
+      .meta { opacity: 0.75; margin-bottom: 1.5rem; }
+      table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.95rem; }
+      th, td { border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+      a { color: LinkText; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href={alternateHref} hreflang={alternateLang} lang={alternateLang}>{alternateLabel}</a></p>
+      <slot />
+    </main>
+  </body>
+</html>
