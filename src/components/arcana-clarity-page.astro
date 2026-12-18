@@ -1,0 +1,358 @@
+---
+// Produktová stránka aplikace Arcana Clarity s návodem k uzavřenému testu.
+// Samostatná stránka jako zásady aplikace: vlastní lang pro každou jazykovou
+// verzi, bez animací a analytiky hlavního portfolia.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import { Image } from 'astro:assets';
+import icon from '../assets/images/arcana-clarity/icon.png';
+import feature from '../assets/images/arcana-clarity/feature-graphic.png';
+import shotQuestion from '../assets/images/arcana-clarity/01-otazka-a-rozklad.png';
+import shotReading from '../assets/images/arcana-clarity/02-offline-vyklad.png';
+import shotCard from '../assets/images/arcana-clarity/03-karta-a-vyznam.png';
+import shotHistory from '../assets/images/arcana-clarity/04-historie.png';
+import shotAi from '../assets/images/arcana-clarity/05-ai-nastaveni.png';
+import shotDecks from '../assets/images/arcana-clarity/06-sady.png';
+
+interface Props {
+  lang: 'cs' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const GROUP_URL = 'https://groups.google.com/g/arcana-clarity-testers';
+const OPT_IN_URL = 'https://play.google.com/apps/testing/cz.jancejka.arcanaclarity';
+const STORE_URL = 'https://play.google.com/store/apps/details?id=cz.jancejka.arcanaclarity';
+const CONTACT = 'dev@jancejka.cz';
+
+const text = {
+  cs: {
+    title: 'Arcana Clarity – tarotová aplikace pro Android',
+    description:
+      'Tarotové výklady pro Android: offline, bez registrace a bez reklam. Přidejte se k uzavřenému testu na Google Play.',
+    alternateHref: '/arcana-clarity/en/',
+    alternateLabel: 'English',
+    privacyHref: '/arcana-clarity/privacy/',
+    back: 'dev.jancejka.cz',
+    tagline: 'Tarotové výklady pro Android – offline, bez registrace a bez reklam.',
+    badge: 'Uzavřený test na Google Play · hledám testery',
+    cta: 'Chci testovat',
+    featuresTitle: 'Co aplikace umí',
+    features: [
+      'Kompletní sada Rider–Waite–Smith (78 karet) v původní grafice z roku 1909, která je volným dílem.',
+      'Výklad jedné karty a rozklad minulost – přítomnost – budoucnost; obrácené karty volitelně.',
+      'Offline výklad podle pevných pravidel z pozice, orientace a významu karty. Funguje bez internetu.',
+      'Historie výkladů uložená jen v telefonu. Žádný účet, žádné reklamy, žádná analytika.',
+      'Volitelný AI výklad přes OpenRouter, OpenAI nebo vlastní server Ollama s vlastním klíčem. Před odesláním vždy uvidíte, co a komu odchází.',
+      'Čeština i angličtina, a to včetně významů karet.',
+    ],
+    proTitle: 'Arcana Pro',
+    pro:
+      'Jednorázový nákup bez předplatného (v Česku 149 Kč): Keltský kříž s 10 kartami, export výkladu do PDF, přenos deníku a šifrovaná záloha. Pro testování ho kupovat nemusíte.',
+    shotsTitle: 'Ukázky',
+    shots: [
+      'Otázka a výběr rozkladu',
+      'Offline výklad',
+      'Karta a její význam',
+      'Historie výkladů',
+      'Nastavení AI výkladu',
+      'Sady karet',
+    ],
+    testTitle: 'Jak se připojit k testu',
+    testIntro:
+      'Než Google pustí aplikaci do obchodu pro všechny, musí ji aspoň 14 dní v kuse testovat skupina skutečných lidí. Testování je zdarma a zabere pár minut. Potřebujete telefon s Androidem 8 nebo novějším a Google účet.',
+    steps: [
+      {
+        title: 'Přidejte se do skupiny testerů',
+        body: 'Použijte stejný Google účet, jaký máte v telefonu v Google Play. Do skupiny se nic neposílá, slouží jen jako seznam testerů.',
+        link: GROUP_URL,
+        linkLabel: 'Připojit se ke skupině',
+      },
+      {
+        title: 'Přihlaste se do testu',
+        body: 'Na stránce testu klikněte na „Stát se testerem“. Po vstupu do skupiny může trvat pár minut, než se tlačítko objeví.',
+        link: OPT_IN_URL,
+        linkLabel: 'Stát se testerem',
+      },
+      {
+        title: 'Nainstalujte aplikaci z Google Play',
+        body: 'Otevřete odkaz v telefonu a klepněte na Instalovat.',
+        link: STORE_URL,
+        linkLabel: 'Otevřít v Google Play',
+      },
+      {
+        title: 'Nechte aplikaci v telefonu aspoň 14 dní',
+        body: 'Z testu se neodhlašujte. Google započítá jen testery, kteří vydrží 14 dní v kuse.',
+      },
+      {
+        title: 'Vyzkoušejte, co vás zajímá',
+        body: 'Výklad jedné karty i tří karet, otázku a obrácené karty, historii a sdílení výkladu, přepnutí do angličtiny.',
+      },
+      {
+        title: 'Napište mi, jak to šlo',
+        body: `Co se líbí, co je nejasné, co nefunguje a jaký máte telefon. Na ${CONTACT} nebo přes soukromou zpětnou vazbu na stránce aplikace v Google Play.`,
+      },
+    ],
+    notesTitle: 'Dobré vědět',
+    notes: [
+      'Test je zatím dostupný jen pro Google Play v Česku.',
+      'Pokud jste se dřív přihlásili do interního testu Arcana Clarity, nejdřív ho opusťte. Jinak vás Google do uzavřeného testu nezapočítá.',
+      'Testerem můžete přestat být kdykoli na stránce testu volbou „Opustit program“.',
+    ],
+    contact: 'Kontakt',
+    privacy: 'Zásady ochrany osobních údajů',
+    shotAlt: 'Snímek obrazovky aplikace Arcana Clarity',
+    stepLabel: 'Krok',
+  },
+  en: {
+    title: 'Arcana Clarity – tarot app for Android',
+    description:
+      'Tarot readings for Android: offline, no sign-up and no ads. Join the closed test on Google Play.',
+    alternateHref: '/arcana-clarity/',
+    alternateLabel: 'Čeština',
+    privacyHref: '/arcana-clarity/privacy/en/',
+    back: 'dev.jancejka.cz',
+    tagline: 'Tarot readings for Android – offline, no sign-up and no ads.',
+    badge: 'Closed test on Google Play · looking for testers',
+    cta: 'I want to test',
+    featuresTitle: 'What the app does',
+    features: [
+      'The complete Rider–Waite–Smith deck (78 cards) with the original public-domain artwork from 1909.',
+      'Single-card readings and a past – present – future spread; reversed cards optional.',
+      'Offline interpretation built by fixed rules from each card’s position, orientation and meaning. Works without internet.',
+      'Reading history stored only on your phone. No account, no ads, no analytics.',
+      'Optional AI interpretation via OpenRouter, OpenAI or your own Ollama server, with your own key. You always see what is sent and to whom.',
+      'Czech and English, including the card meanings.',
+    ],
+    proTitle: 'Arcana Pro',
+    pro:
+      'A one-time purchase with no subscription: the 10-card Celtic Cross, PDF export, journal transfer and encrypted backup. You don’t need to buy it to test the app.',
+    shotsTitle: 'Screenshots',
+    shots: [
+      'Question and spread',
+      'Offline reading',
+      'Card and its meaning',
+      'Reading history',
+      'AI interpretation settings',
+      'Card decks',
+    ],
+    testTitle: 'How to join the test',
+    testIntro:
+      'Before Google publishes the app for everyone, a group of real people has to test it for at least 14 days in a row. Testing is free and takes a few minutes. You need a phone with Android 8 or newer and a Google account.',
+    steps: [
+      {
+        title: 'Join the tester group',
+        body: 'Use the same Google account as Google Play on your phone. The group sends no email; it only serves as the list of testers.',
+        link: GROUP_URL,
+        linkLabel: 'Join the group',
+      },
+      {
+        title: 'Opt in to the test',
+        body: 'On the test page, click “Become a tester”. After joining the group it can take a few minutes for the button to appear.',
+        link: OPT_IN_URL,
+        linkLabel: 'Become a tester',
+      },
+      {
+        title: 'Install the app from Google Play',
+        body: 'Open the link on your phone and tap Install.',
+        link: STORE_URL,
+        linkLabel: 'Open in Google Play',
+      },
+      {
+        title: 'Keep the app installed for at least 14 days',
+        body: 'Don’t leave the test. Google counts only testers who stay opted in for 14 days in a row.',
+      },
+      {
+        title: 'Try whatever interests you',
+        body: 'Single-card and three-card readings, a question and reversed cards, history and sharing, switching to Czech.',
+      },
+      {
+        title: 'Tell me how it went',
+        body: `What you like, what is unclear, what doesn’t work and which phone you use. Write to ${CONTACT} or send private feedback from the app’s page on Google Play.`,
+      },
+    ],
+    notesTitle: 'Good to know',
+    notes: [
+      'For now the test is available only on Google Play in Czechia.',
+      'If you previously joined the internal test of Arcana Clarity, leave it first. Otherwise Google won’t count you in the closed test.',
+      'You can stop testing at any time on the test page with “Leave the program”.',
+    ],
+    contact: 'Contact',
+    privacy: 'Privacy policy',
+    shotAlt: 'Arcana Clarity app screenshot',
+    stepLabel: 'Step',
+  },
+}[lang];
+
+const shots = [shotQuestion, shotReading, shotCard, shotHistory, shotAi, shotDecks];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternate = new URL(text.alternateHref, Astro.site).href;
+const alternateLang = lang === 'cs' ? 'en' : 'cs';
+const ogImage = new URL('/arcana-clarity/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <title>{text.title}</title>
+    <meta name="description" content={text.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={alternateLang} href={alternate} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0834" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="/" class="back">← {text.back}</a>
+      <a href={text.alternateHref} hreflang={alternateLang} lang={alternateLang}>{text.alternateLabel}</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <Image src={icon} alt="" width={96} height={96} loading="eager" class="app-icon" />
+          <h1>Arcana Clarity</h1>
+          <p class="tagline">{text.tagline}</p>
+          <p class="badge">{text.badge}</p>
+          <a class="button primary" href="#test">{text.cta}</a>
+        </div>
+        <Image src={feature} alt="" widths={[640, 1024]} sizes="(min-width: 900px) 520px, 100vw" loading="eager" fetchpriority="high" class="feature" />
+      </section>
+
+      <section>
+        <h2>{text.featuresTitle}</h2>
+        <ul class="features">
+          {text.features.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="pro">
+          <h3>{text.proTitle}</h3>
+          <p>{text.pro}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{text.shotsTitle}</h2>
+        <div class="shots">
+          {shots.map((shot, index) => (
+            <figure>
+              <Image src={shot} alt={`${text.shotAlt}: ${text.shots[index]}`} widths={[240, 480]} sizes="240px" loading="lazy" />
+              <figcaption>{text.shots[index]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="test" class="test">
+        <h2>{text.testTitle}</h2>
+        <p>{text.testIntro}</p>
+        <ol class="steps">
+          {text.steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-label={`${text.stepLabel} ${index + 1}`}>{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                {step.link && (
+                  <a class="button" href={step.link} target="_blank" rel="noopener">{step.linkLabel} ↗</a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3>{text.notesTitle}</h3>
+        <ul class="notes">
+          {text.notes.map((note) => <li>{note}</li>)}
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        {text.contact}: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+        · <a href={text.privacyHref}>{text.privacy}</a>
+        · <a href="/">dev.jancejka.cz</a>
+      </p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #0a0834;
+        --bg-2: #15104a;
+        --surface: rgba(255, 255, 255, 0.05);
+        --border: rgba(240, 196, 120, 0.22);
+        --gold: #f0c478;
+        --text: #ece4ff;
+        --muted: #b9b0d6;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background:
+          radial-gradient(60rem 30rem at 85% -10%, rgba(78, 44, 160, 0.55), transparent 70%),
+          radial-gradient(40rem 30rem at -10% 110%, rgba(78, 44, 160, 0.3), transparent 70%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      a { color: var(--gold); }
+      h1, h2, h3 { font-family: 'Space Grotesk Variable', system-ui, sans-serif; line-height: 1.2; }
+      h2 { font-size: 1.6rem; margin: 0 0 1rem; color: var(--gold); }
+      h3 { font-size: 1.1rem; margin: 0 0 0.35rem; }
+      .top, main, footer { max-width: 68rem; margin: 0 auto; padding-inline: 1.25rem; }
+      .top { display: flex; justify-content: space-between; padding-block: 1.25rem; font-size: 0.95rem; }
+      .top a { text-decoration: none; }
+      .top a:hover { text-decoration: underline; }
+      section { margin: 3.5rem 0; }
+      .hero { display: grid; gap: 2rem; align-items: center; margin-top: 1.5rem; }
+      @media (min-width: 900px) { .hero { grid-template-columns: 1fr 520px; } }
+      .app-icon { width: 72px; height: 72px; border-radius: 18px; }
+      .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0.75rem 0 0.5rem; color: var(--gold); }
+      .tagline { font-size: 1.2rem; color: var(--text); margin: 0 0 1rem; }
+      .badge {
+        display: block; width: fit-content; margin: 0 0 1.5rem; padding: 0.3rem 0.8rem;
+        border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; color: var(--muted);
+      }
+      .feature { width: 100%; height: auto; border-radius: 1rem; border: 1px solid var(--border); }
+      .button {
+        display: inline-block; padding: 0.6rem 1.1rem; border-radius: 0.6rem; border: 1px solid var(--gold);
+        text-decoration: none; font-weight: 600; margin-top: 0.5rem;
+      }
+      .button:hover { background: rgba(240, 196, 120, 0.12); }
+      .button.primary { background: var(--gold); color: var(--bg); }
+      .button.primary:hover { background: #f6d59a; }
+      .features { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+      @media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+      .features li, .pro, .steps li {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 0.9rem; padding: 1rem 1.1rem;
+      }
+      .pro { margin-top: 1rem; }
+      .pro p, .steps p { margin: 0; color: var(--muted); }
+      .shots { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 0.75rem; scroll-snap-type: x mandatory; }
+      .shots figure { margin: 0; flex: 0 0 200px; scroll-snap-align: start; }
+      .shots img { width: 200px; height: auto; border-radius: 1rem; border: 1px solid var(--border); display: block; }
+      .shots figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+      .test > p { max-width: 48rem; color: var(--muted); }
+      .steps { list-style: none; padding: 0; display: grid; gap: 0.9rem; margin: 1.5rem 0 2rem; }
+      .steps li { display: flex; gap: 1rem; align-items: flex-start; }
+      .step-number {
+        flex: 0 0 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+        background: var(--gold); color: var(--bg); font-weight: 700;
+      }
+      .notes { color: var(--muted); padding-left: 1.2rem; }
+      .notes li { margin: 0.35rem 0; }
+      footer { border-top: 1px solid var(--border); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.95rem; }
+    </style>
+  </body>
+</html>

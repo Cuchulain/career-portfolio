@@ -1,5 +1,26 @@
 [
   {
+    "title": "Arcana Clarity – tarotová aplikace pro Android",
+    "description": "Vlastní produkt v uzavřeném testu na Google Play: tarotové výklady offline, bez registrace a bez reklam. Hexagonální architektura s čistou Kotlin doménou, karetní sady jako data, volitelný AI výklad přes vyměnitelné LLM adaptéry (OpenRouter, OpenAI, Ollama), jednorázový nákup přes Google Play Billing a podepisované release buildy z CI. Hledám testery – návod, jak se přidat, je na stránce aplikace.",
+    "images": [
+      "project-arcana-clarity.png"
+    ],
+    "tech": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Hexagonální architektura",
+      "Room",
+      "Google Play Billing",
+      "LLM adaptéry",
+      "GitHub Actions"
+    ],
+    "platforms": [
+      "android"
+    ],
+    "link": "/arcana-clarity/",
+    "category": "Vlastní produkt"
+  },
+  {
     "title": "Architektura platformy pro video distribuci",
     "description": "Architektonický návrh nové platformy pro zpracování a distribuci video obsahu. Ukázka systémového návrhu, integrační architektury a návrhu komunikace mezi částmi distribuovaného řešení.",
     "images": [

@@ -8,6 +8,8 @@ const processedPlaceholder = await getImage({ src: placeholderSrc, width: 640, h
 
 const imageSources: (string | null)[] = project.images.length ? project.images : [null];
 const isSlider = imageSources.length > 1;
+// Vlastní podstránky webu se otevírají ve stejné kartě, externí weby v nové.
+const isExternal = /^https?:\/\//.test(project.link);
 ---
 
 <div class="project-card group relative bg-accent/5 border border-accent/10 rounded-2xl overflow-hidden hover:border-accent/40 transition-all duration-500">
@@ -49,9 +51,13 @@ const isSlider = imageSources.length > 1;
     <div class="flex justify-between items-start">
       <div>
         <span class="text-accent text-[10px] uppercase tracking-widest font-bold">{project.category}</span>
-        <h3 class="text-xl font-heading font-bold text-maintext mt-1">{project.title}</h3>
+        <h3 class="text-xl font-heading font-bold text-maintext mt-1">
+          {project.link && project.link !== '#' ? (
+            <a href={project.link} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener' : undefined} class="hover:text-accent transition-colors">{project.title}</a>
+          ) : project.title}
+        </h3>
       </div>
-      <a href={project.link} target="_blank" class="text-accent/75 hover:text-accent transition-colors">
+      <a href={project.link} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener' : undefined} aria-label={project.title} class="text-accent/75 hover:text-accent transition-colors">
         <Icon name="mdi:open-in-new" class="w-6 h-6" />
       </a>
     </div>
