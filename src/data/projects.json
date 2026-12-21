@@ -21,6 +21,29 @@
     "category": "Vlastní produkt"
   },
   {
+    "title": "GiftKeeper – rodinná evidence dárků",
+    "description": "Vlastní open-source produkt pro self-hosting: plánování dárků na Yule, Vánoce, narozeniny i celý rok pro více členů rodiny. Přehled pokrytí osob × událostí s řazením podle připravenosti, rozpočty v haléřích, společné dárky, offline PWA se synchronizací a řešením konfliktů. Soukromí vynucuje backend: obdarovaný nevidí své dárky ani nepřímo přes počty, součty, exporty nebo synchronizaci. Jeden zpevněný Docker kontejner se SQLite, multiarch image z CI v GHCR a nasazení přes Portainer webhook.",
+    "images": [
+      "project-giftkeeper.png"
+    ],
+    "tech": [
+      "Rust",
+      "Axum",
+      "SQLite",
+      "Svelte 5",
+      "TypeScript",
+      "PWA",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "platforms": [
+      "web",
+      "docker"
+    ],
+    "link": "/giftkeeper/",
+    "category": "Vlastní produkt"
+  },
+  {
     "title": "Architektura platformy pro video distribuci",
     "description": "Architektonický návrh nové platformy pro zpracování a distribuci video obsahu. Ukázka systémového návrhu, integrační architektury a návrhu komunikace mezi částmi distribuovaného řešení.",
     "images": [

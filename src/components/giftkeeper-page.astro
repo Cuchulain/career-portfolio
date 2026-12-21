@@ -1,0 +1,434 @@
+---
+// Produktová stránka aplikace GiftKeeper (self-hosted evidence dárků pro rodiny).
+// Samostatná stránka jako u Arcana Clarity: vlastní lang pro každou jazykovou verzi,
+// bez animací a analytiky hlavního portfolia. Screenshoty obsahují jen smyšlená data.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import { Image, getImage } from 'astro:assets';
+import icon from '../assets/images/giftkeeper/icon.png';
+import shotDashboard from '../assets/images/giftkeeper/01-prehled.png';
+import shotSeason from '../assets/images/giftkeeper/02-sezona.png';
+import shotGifts from '../assets/images/giftkeeper/03-darky.png';
+import shotDetail from '../assets/images/giftkeeper/04-detail.png';
+import shotIdeas from '../assets/images/giftkeeper/07-napady.png';
+import shotStats from '../assets/images/giftkeeper/08-statistiky.png';
+import shotMobileDashboard from '../assets/images/giftkeeper/05-mobil-prehled.png';
+import shotMobileCoverage from '../assets/images/giftkeeper/06-mobil-pokryti.png';
+import shotMobileGifts from '../assets/images/giftkeeper/09-mobil-darky.png';
+
+interface Props {
+  lang: 'cs' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const REPO_URL = 'https://github.com/Cuchulain/giftkeeper';
+const DOCS_URL = `${REPO_URL}/tree/main/docs`;
+const CONTACT = 'dev@jancejka.cz';
+
+const COMPOSE = `services:
+  giftkeeper:
+    image: ghcr.io/cuchulain/giftkeeper:edge
+    restart: unless-stopped
+    ports:
+      - "8787:8080"
+    environment:
+      GIFTKEEPER_COOKIE_SECURE: "false" # "true" behind HTTPS
+    volumes:
+      - giftkeeper-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  giftkeeper-data:`;
+
+const text = {
+  cs: {
+    title: 'GiftKeeper – rodinná evidence dárků',
+    description:
+      'Self-hosted aplikace pro plánování dárků na Yule, Vánoce, narozeniny i celý rok. Překvapení zůstanou překvapením. Open source, AGPL-3.0.',
+    alternateHref: '/giftkeeper/en/',
+    alternateLabel: 'English',
+    back: 'dev.jancejka.cz',
+    tagline: 'Rodinná evidence dárků pro Yule, Vánoce, narozeniny i celý rok.',
+    badge: 'Self-hosted · open source · AGPL-3.0',
+    cta: 'Jak nasadit',
+    source: 'Zdrojový kód na GitHubu',
+    heroAlt: 'Přehled aplikace GiftKeeper s nadcházejícími událostmi a pokrytím osob',
+    introTitle: 'Proč GiftKeeper',
+    intro:
+      'V prosinci se u nás dárky předávají ve dvou vlnách, o slunovratu a na Štědrý den, a během roku přibývají narozeniny a svátky. GiftKeeper drží na jednom místě, komu co chystám, co je objednané, co ještě nedorazilo, kde je co schované a kolik to stojí. Více členů rodiny může plánovat společně a nikdo přitom neuvidí dárky, které jsou pro něj.',
+    featuresTitle: 'Co aplikace umí',
+    features: [
+      'Události Yule, Vánoce, narozeniny, svátky, výročí i vlastní, seskupené do sezón. Novou událost lze založit z loňské včetně osob a rozpočtů.',
+      'Přehled pokrytí osob × událostí: kolik dárků je pro koho připravených, v jaké hodnotě a proti jakému rozpočtu, s řazením podle připravenosti.',
+      'Dárek od nápadu po předání v devíti stavech, rychlá změna stavu ze seznamu, přesun mezi událostmi a historie změn.',
+      'Společné dárky pro více osob, cena se do výdajů započítá jen jednou a dá se rozdělit rovnoměrně nebo ručně.',
+      'Rozpočty za osobu, událost, sezónu i rok. Odděleně plánované, objednané, zaplacené a vrácené částky.',
+      'Zásobník nápadů bez osoby i události, sdílení odkazu na produkt přímo ze systémového dialogu Sdílet v Androidu.',
+      'Instalovatelná PWA, která funguje i offline a po návratu připojení se sama synchronizuje. Souběžné úpravy stejného pole nabídne k rozhodnutí.',
+      'Vyhledávání a filtry, export do CSV a JSON, tisknutelný nákupní seznam, kompletní záloha a obnova. Čeština i angličtina, světlý i tmavý režim.',
+    ],
+    privacyTitle: 'Překvapení zůstanou překvapením',
+    privacy:
+      'Uživatel propojený s obdarovanou osobou nevidí dárky určené jemu, pokud mu je někdo výslovně nezpřístupní. Pravidlo vynucuje server pro seznamy, vyhledávání, přehledy, statistiky, rozpočty, fotky, historii, exporty i synchronizaci, takže dárek neprozradí ani počet položek nebo součet výdajů. Role správce sama o sobě k cizím překvapením přístup nedává. Žádná telemetrie, žádné externí služby ani CDN.',
+    shotsTitle: 'Ukázky',
+    shotsNote: 'Snímky obrazovky z ukázkové instance se smyšlenou rodinou.',
+    shots: [
+      'Přehled: nadcházející události a pokrytí osob',
+      'Sezóna seřazená od nejméně připravených',
+      'Seznam dárků se stavy a filtry',
+      'Detail dárku s historií stavů',
+      'Zásobník nápadů',
+      'Meziroční statistiky',
+    ],
+    mobileShots: ['Přehled na mobilu', 'Pokrytí osob na mobilu', 'Dárky na mobilu'],
+    shotAlt: 'Snímek obrazovky aplikace GiftKeeper',
+    installTitle: 'Jak ho nasadit',
+    installIntro:
+      'GiftKeeper běží jako jeden Docker kontejner s databází SQLite v persistentním svazku. Nepotřebuje žádnou cloudovou službu, PostgreSQL ani Redis. Hotový image pro linux/amd64 i linux/arm64 je v GitHub Container Registry.',
+    composeLabel: 'compose.yaml',
+    steps: [
+      {
+        title: 'Uložte compose.yaml',
+        body: 'Ukázka výše spustí aplikaci na http://localhost:8787 se zpevněným kontejnerem (read-only, bez capabilities). Tag edge sleduje hlavní větev; jakmile vyjdou verzované release, doporučuji připnout konkrétní verzi.',
+      },
+      {
+        title: 'Spusťte ho',
+        body: 'docker compose up -d. Databázové migrace proběhnou automaticky při startu.',
+      },
+      {
+        title: 'Založte první účet',
+        body: 'Při prvním otevření aplikace vytvoříte správce. Veřejná registrace neexistuje a výchozí heslo také ne. Když je aplikace dostupná z internetu, nastavte předem GIFTKEEPER_SETUP_TOKEN, aby první účet nemohl založit nikdo jiný.',
+      },
+      {
+        title: 'Přidejte rodinu',
+        body: 'Správce založí účty dalším členům rodiny a propojí je s jejich osobou. Tím se jim automaticky skryjí dárky, které jsou pro ně.',
+      },
+    ],
+    notesTitle: 'Dobré vědět',
+    notes: [
+      'Pro provoz na internetu dejte aplikaci za reverzní proxy s HTTPS a nastavte GIFTKEEPER_COOKIE_SECURE na "true". Návody pro Portainer, Caddy, Traefik, nginx i Headscale/Tailscale jsou v dokumentaci.',
+      'Jedna instance je pro jednu rodinu nebo tým: všichni uživatelé sdílejí osoby a události. Kdo má přístup k serveru nebo databázi, vidí všechna data, takže instanci by měl spravovat někdo, kdo není obdarovaný.',
+      'Záloha databáze i fotek jde stáhnout v nastavení nebo pustit skriptem z cronu na hostiteli.',
+    ],
+    docs: 'Dokumentace',
+    techTitle: 'Technologie',
+    contact: 'Kontakt',
+    license: 'Licence AGPL-3.0-or-later',
+    stepLabel: 'Krok',
+  },
+  en: {
+    title: 'GiftKeeper – a family gift tracker',
+    description:
+      'A self-hosted app for planning gifts for Yule, Christmas, birthdays and the whole year. Surprises stay surprises. Open source, AGPL-3.0.',
+    alternateHref: '/giftkeeper/',
+    alternateLabel: 'Čeština',
+    back: 'dev.jancejka.cz',
+    tagline: 'A family gift tracker for Yule, Christmas, birthdays and the whole year.',
+    badge: 'Self-hosted · open source · AGPL-3.0',
+    cta: 'How to deploy',
+    source: 'Source code on GitHub',
+    heroAlt: 'GiftKeeper dashboard with upcoming events and people coverage',
+    introTitle: 'Why GiftKeeper',
+    intro:
+      'In our family, December gifts come in two waves, at the solstice and on Christmas Eve, and birthdays and name days follow during the year. GiftKeeper keeps in one place who I am preparing what for, what has been ordered, what hasn’t arrived yet, where everything is hidden and what it costs. Several family members can plan together, and nobody sees the gifts meant for them.',
+    featuresTitle: 'What the app does',
+    features: [
+      'Yule, Christmas, birthdays, name days, anniversaries and custom events, grouped into seasons. A new event can be created from last year’s, including people and budgets.',
+      'People × events coverage: how many gifts are ready for whom, their value and budget, sortable by readiness.',
+      'A gift from idea to handover in nine states, quick status changes from the list, moving between events and a change history.',
+      'Joint gifts for several people are counted once in the spending and can be split evenly or manually.',
+      'Budgets per person, event, season and year, with planned, ordered, paid and refunded amounts kept apart.',
+      'An idea box without a person or event, and sharing a product link straight from the Android share sheet.',
+      'An installable PWA that works offline and syncs on its own when the connection returns. Concurrent edits of the same field are offered for a decision.',
+      'Search and filters, CSV and JSON export, a printable shopping list, full backup and restore. Czech and English, light and dark mode.',
+    ],
+    privacyTitle: 'Surprises stay surprises',
+    privacy:
+      'A user linked to a recipient does not see the gifts meant for them unless someone explicitly shares them. The server enforces this for lists, search, overviews, statistics, budgets, photos, history, exports and sync, so not even item counts or spending totals give a gift away. The admin role alone grants no access to other people’s surprises. No telemetry, no external services or CDNs.',
+    shotsTitle: 'Screenshots',
+    shotsNote: 'Screenshots from a demo instance with a fictional family.',
+    shots: [
+      'Dashboard: upcoming events and people coverage',
+      'Season sorted by least ready first',
+      'Gift list with states and filters',
+      'Gift detail with status history',
+      'Idea box',
+      'Year-over-year statistics',
+    ],
+    mobileShots: ['Dashboard on mobile', 'People coverage on mobile', 'Gifts on mobile'],
+    shotAlt: 'GiftKeeper app screenshot',
+    installTitle: 'How to deploy it',
+    installIntro:
+      'GiftKeeper runs as a single Docker container with an SQLite database in a persistent volume. It needs no cloud service, PostgreSQL or Redis. A ready-made image for linux/amd64 and linux/arm64 is in the GitHub Container Registry.',
+    composeLabel: 'compose.yaml',
+    steps: [
+      {
+        title: 'Save compose.yaml',
+        body: 'The example above runs the app at http://localhost:8787 in a hardened container (read-only, no capabilities). The edge tag follows the main branch; once versioned releases are out, pin a specific version.',
+      },
+      {
+        title: 'Start it',
+        body: 'docker compose up -d. Database migrations run automatically on start.',
+      },
+      {
+        title: 'Create the first account',
+        body: 'On first visit you create the administrator. There is no public sign-up and no default password. If the app is reachable from the internet, set GIFTKEEPER_SETUP_TOKEN beforehand so nobody else can claim the first account.',
+      },
+      {
+        title: 'Add your family',
+        body: 'The administrator creates accounts for other family members and links them to their person. That automatically hides the gifts meant for them.',
+      },
+    ],
+    notesTitle: 'Good to know',
+    notes: [
+      'To run it on the internet, put the app behind a reverse proxy with HTTPS and set GIFTKEEPER_COOKIE_SECURE to "true". Guides for Portainer, Caddy, Traefik, nginx and Headscale/Tailscale are in the documentation (in Czech).',
+      'One instance serves one family or team: all users share people and events. Whoever has access to the server or database can see all data, so the instance should be run by someone who isn’t a recipient.',
+      'A backup of the database and photos can be downloaded in the settings or run by a cron script on the host.',
+    ],
+    docs: 'Documentation',
+    techTitle: 'Technology',
+    contact: 'Contact',
+    license: 'License AGPL-3.0-or-later',
+    stepLabel: 'Step',
+  },
+}[lang];
+
+const tech = ['Rust', 'Axum', 'Tokio', 'SQLx', 'SQLite (WAL)', 'Svelte 5', 'TypeScript', 'Tailwind CSS', 'PWA', 'IndexedDB', 'Docker', 'GitHub Actions', 'GHCR'];
+
+// Thumbnails link to a larger optimized version of the same screenshot.
+const desktopShots = await Promise.all(
+  [shotDashboard, shotSeason, shotGifts, shotDetail, shotIdeas, shotStats].map(async (src, index) => ({
+    src,
+    caption: text.shots[index],
+    full: (await getImage({ src, width: Math.min(src.width, 1680), format: 'webp' })).src,
+  })),
+);
+const mobileShots = await Promise.all(
+  [shotMobileDashboard, shotMobileCoverage, shotMobileGifts].map(async (src, index) => ({
+    src,
+    caption: text.mobileShots[index],
+    full: (await getImage({ src, width: src.width, format: 'webp' })).src,
+  })),
+);
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternate = new URL(text.alternateHref, Astro.site).href;
+const alternateLang = lang === 'cs' ? 'en' : 'cs';
+const ogImage = new URL('/giftkeeper/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <title>{text.title}</title>
+    <meta name="description" content={text.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={alternateLang} href={alternate} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={text.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14201c" />
+  </head>
+  <body>
+    <header class="top">
+      <a href="/" class="back">← {text.back}</a>
+      <a href={text.alternateHref} hreflang={alternateLang} lang={alternateLang}>{text.alternateLabel}</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <Image src={icon} alt="" width={96} height={96} loading="eager" class="app-icon" />
+          <h1>GiftKeeper</h1>
+          <p class="tagline">{text.tagline}</p>
+          <p class="badge">{text.badge}</p>
+          <div class="actions">
+            <a class="button primary" href="#install">{text.cta}</a>
+            <a class="button" href={REPO_URL} target="_blank" rel="noopener">{text.source} ↗</a>
+          </div>
+        </div>
+        <Image src={shotDashboard} alt={text.heroAlt} widths={[640, 1040, 1440]} sizes="(min-width: 960px) 600px, 100vw" loading="eager" fetchpriority="high" class="hero-shot" />
+      </section>
+
+      <section>
+        <h2>{text.introTitle}</h2>
+        <p class="lead">{text.intro}</p>
+      </section>
+
+      <section>
+        <h2>{text.featuresTitle}</h2>
+        <ul class="features">
+          {text.features.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="privacy">
+          <h3>{text.privacyTitle}</h3>
+          <p>{text.privacy}</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>{text.shotsTitle}</h2>
+        <p class="note">{text.shotsNote}</p>
+        <div class="shots-desktop">
+          {desktopShots.map((shot) => (
+            <figure>
+              <a href={shot.full} target="_blank" rel="noopener">
+                <Image src={shot.src} alt={`${text.shotAlt}: ${shot.caption}`} widths={[480, 720, 960]} sizes="(min-width: 960px) 520px, 100vw" loading="lazy" />
+              </a>
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="shots-mobile">
+          {mobileShots.map((shot) => (
+            <figure>
+              <a href={shot.full} target="_blank" rel="noopener">
+                <Image src={shot.src} alt={`${text.shotAlt}: ${shot.caption}`} widths={[240, 480]} sizes="220px" loading="lazy" />
+              </a>
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>{text.installTitle}</h2>
+        <p class="lead">{text.installIntro}</p>
+        <figure class="code">
+          <figcaption>{text.composeLabel}</figcaption>
+          <pre><code>{COMPOSE}</code></pre>
+        </figure>
+        <ol class="steps">
+          {text.steps.map((step, index) => (
+            <li>
+              <span class="step-number" aria-label={`${text.stepLabel} ${index + 1}`}>{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3>{text.notesTitle}</h3>
+        <ul class="notes">
+          {text.notes.map((note) => <li>{note}</li>)}
+        </ul>
+        <div class="actions">
+          <a class="button" href={DOCS_URL} target="_blank" rel="noopener">{text.docs} ↗</a>
+          <a class="button" href={REPO_URL} target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>{text.techTitle}</h2>
+        <ul class="tech">
+          {tech.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        {text.contact}: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+        · <a href={REPO_URL} target="_blank" rel="noopener">GitHub</a>
+        · {text.license}
+        · <a href="/">dev.jancejka.cz</a>
+      </p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #14201c;
+        --surface: rgba(255, 255, 255, 0.04);
+        --border: rgba(230, 199, 122, 0.22);
+        --gold: #e6c77a;
+        --green: #7fbfa8;
+        --text: #f3ecd9;
+        --muted: #c9c1aa;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter Variable', system-ui, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+        background:
+          radial-gradient(60rem 30rem at 85% -10%, rgba(176, 141, 60, 0.22), transparent 70%),
+          radial-gradient(40rem 30rem at -10% 110%, rgba(47, 93, 80, 0.5), transparent 70%),
+          var(--bg);
+        min-height: 100vh;
+      }
+      a { color: var(--gold); }
+      h1, h2, h3 { font-family: 'Space Grotesk Variable', system-ui, sans-serif; line-height: 1.2; }
+      h2 { font-size: 1.6rem; margin: 0 0 1rem; color: var(--gold); }
+      h3 { font-size: 1.1rem; margin: 0 0 0.35rem; }
+      .top, main, footer { max-width: 72rem; margin: 0 auto; padding-inline: 1.25rem; }
+      .top { display: flex; justify-content: space-between; padding-block: 1.25rem; font-size: 0.95rem; }
+      .top a { text-decoration: none; }
+      .top a:hover { text-decoration: underline; }
+      section { margin: 3.5rem 0; }
+      .hero { display: grid; gap: 2rem; align-items: center; margin-top: 1.5rem; }
+      @media (min-width: 960px) { .hero { grid-template-columns: 1fr 600px; } }
+      .app-icon { width: 72px; height: 72px; border-radius: 18px; }
+      .hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0.75rem 0 0.5rem; color: var(--gold); }
+      .tagline { font-size: 1.2rem; margin: 0 0 1rem; }
+      .badge {
+        display: block; width: fit-content; margin: 0 0 1.5rem; padding: 0.3rem 0.8rem;
+        border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; color: var(--muted);
+      }
+      .hero-shot { width: 100%; height: auto; border-radius: 1rem; border: 1px solid var(--border); box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35); }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .button {
+        display: inline-block; padding: 0.6rem 1.1rem; border-radius: 0.6rem; border: 1px solid var(--gold);
+        text-decoration: none; font-weight: 600; margin-top: 0.5rem;
+      }
+      .button:hover { background: rgba(230, 199, 122, 0.12); }
+      .button.primary { background: var(--gold); color: var(--bg); }
+      .button.primary:hover { background: #f0d898; }
+      .lead { max-width: 50rem; color: var(--muted); margin: 0; }
+      .note { color: var(--muted); margin: -0.5rem 0 1.25rem; font-size: 0.95rem; }
+      .features { display: grid; gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+      @media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+      .features li, .privacy, .steps li {
+        background: var(--surface); border: 1px solid var(--border); border-radius: 0.9rem; padding: 1rem 1.1rem;
+      }
+      .privacy { margin-top: 1rem; border-color: rgba(127, 191, 168, 0.4); }
+      .privacy h3 { color: var(--green); }
+      .privacy p, .steps p { margin: 0; color: var(--muted); }
+      figure { margin: 0; }
+      figure img { display: block; width: 100%; height: auto; border-radius: 0.8rem; border: 1px solid var(--border); }
+      figure a:hover img { border-color: var(--gold); }
+      figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+      .shots-desktop { display: grid; gap: 1.5rem 1.25rem; }
+      @media (min-width: 720px) { .shots-desktop { grid-template-columns: 1fr 1fr; } }
+      .shots-mobile { display: flex; gap: 1.25rem; overflow-x: auto; padding: 1.5rem 0 0.75rem; scroll-snap-type: x mandatory; }
+      .shots-mobile figure { flex: 0 0 220px; scroll-snap-align: start; }
+      .code { margin: 1.5rem 0; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 0.9rem; overflow: hidden; }
+      .code figcaption { text-align: left; margin: 0; padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); font-family: ui-monospace, monospace; }
+      .code pre { margin: 0; padding: 1rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+      .steps { list-style: none; padding: 0; display: grid; gap: 0.9rem; margin: 1.5rem 0 2rem; }
+      .steps li { display: flex; gap: 1rem; align-items: flex-start; }
+      .step-number {
+        flex: 0 0 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+        background: var(--gold); color: var(--bg); font-weight: 700;
+      }
+      .notes { color: var(--muted); padding-left: 1.2rem; }
+      .notes li { margin: 0.35rem 0; }
+      .tech { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+      .tech li { padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+      footer { border-top: 1px solid var(--border); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: 0.95rem; }
+    </style>
+  </body>
+</html>
