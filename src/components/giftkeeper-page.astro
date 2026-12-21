@@ -24,7 +24,7 @@ const { lang } = Astro.props;
 
 const REPO_URL = 'https://github.com/Cuchulain/giftkeeper';
 const RELEASES_URL = `${REPO_URL}/releases`;
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const CONTACT = 'dev@jancejka.cz';
 
 const COMPOSE = `services:
@@ -70,7 +70,9 @@ const text = {
       'Rozpočty za osobu, událost, sezónu i rok. Odděleně plánované, objednané, zaplacené a vrácené částky.',
       'Zásobník nápadů bez osoby i události, sdílení odkazu na produkt přímo ze systémového dialogu Sdílet v Androidu.',
       'Instalovatelná PWA, která funguje i offline a po návratu připojení se sama synchronizuje. Souběžné úpravy stejného pole nabídne k rozhodnutí.',
-      'Vyhledávání a filtry, export do CSV a JSON, tisknutelný nákupní seznam, kompletní záloha a obnova. Čeština i angličtina, světlý i tmavý režim.',
+      'Vyhledávání a filtry, export do CSV a JSON, tisknutelný nákupní seznam, kompletní záloha a obnova.',
+      'Rozhraní i dokumentace česky a anglicky, před přihlášením se jazyk řídí prohlížečem. Světlý i tmavý režim podle systému.',
+      'Měnu instance volí správce: CZK, EUR, USD, GBP, CHF, PLN a další. Částky se ukládají jako celé setiny, bez zaokrouhlovacích chyb.',
     ],
     privacyTitle: 'Překvapení zůstanou překvapením',
     privacy:
@@ -146,7 +148,9 @@ const text = {
       'Budgets per person, event, season and year, with planned, ordered, paid and refunded amounts kept apart.',
       'An idea box without a person or event, and sharing a product link straight from the Android share sheet.',
       'An installable PWA that works offline and syncs on its own when the connection returns. Concurrent edits of the same field are offered for a decision.',
-      'Search and filters, CSV and JSON export, a printable shopping list, full backup and restore. Czech and English, light and dark mode.',
+      'Search and filters, CSV and JSON export, a printable shopping list, full backup and restore.',
+      'Interface and documentation in Czech and English; before sign-in the language follows the browser. Light and dark mode following the system.',
+      'The administrator picks the instance currency: CZK, EUR, USD, GBP, CHF, PLN and more. Amounts are stored as whole cents, with no rounding errors.',
     ],
     privacyTitle: 'Surprises stay surprises',
     privacy:
