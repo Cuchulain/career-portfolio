@@ -23,7 +23,6 @@ interface Props {
 const { lang } = Astro.props;
 
 const REPO_URL = 'https://github.com/Cuchulain/giftkeeper';
-const DOCS_URL = `${REPO_URL}/tree/main/docs`;
 const RELEASES_URL = `${REPO_URL}/releases`;
 const VERSION = '0.1.0';
 const CONTACT = 'dev@jancejka.cz';
@@ -117,6 +116,7 @@ const text = {
       'Záloha databáze i fotek jde stáhnout v nastavení nebo pustit skriptem z cronu na hostiteli.',
     ],
     docs: 'Dokumentace',
+    docsHref: `${REPO_URL}/blob/main/README.md`,
     techTitle: 'Technologie',
     contact: 'Kontakt',
     license: 'Licence AGPL-3.0-or-later',
@@ -187,11 +187,12 @@ const text = {
     ],
     notesTitle: 'Good to know',
     notes: [
-      'To run it on the internet, put the app behind a reverse proxy with HTTPS and set GIFTKEEPER_COOKIE_SECURE to "true". Guides for Portainer, Caddy, Traefik, nginx and Headscale/Tailscale are in the documentation (in Czech).',
+      'To run it on the internet, put the app behind a reverse proxy with HTTPS and set GIFTKEEPER_COOKIE_SECURE to "true". Guides for Portainer, Caddy, Traefik, nginx and Headscale/Tailscale are in the documentation.',
       'One instance serves one family or team: all users share people and events. Whoever has access to the server or database can see all data, so the instance should be run by someone who isn’t a recipient.',
       'A backup of the database and photos can be downloaded in the settings or run by a cron script on the host.',
     ],
     docs: 'Documentation',
+    docsHref: `${REPO_URL}/blob/main/README.en.md`,
     techTitle: 'Technology',
     contact: 'Contact',
     license: 'License AGPL-3.0-or-later',
@@ -327,7 +328,7 @@ const ogImage = new URL('/giftkeeper/og.png', Astro.site).href;
           {text.notes.map((note) => <li>{note}</li>)}
         </ul>
         <div class="actions">
-          <a class="button" href={DOCS_URL} target="_blank" rel="noopener">{text.docs} ↗</a>
+          <a class="button" href={text.docsHref} target="_blank" rel="noopener">{text.docs} ↗</a>
           <a class="button" href={RELEASES_URL} target="_blank" rel="noopener">Releases ↗</a>
           <a class="button" href={REPO_URL} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
