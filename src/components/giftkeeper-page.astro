@@ -24,11 +24,13 @@ const { lang } = Astro.props;
 
 const REPO_URL = 'https://github.com/Cuchulain/giftkeeper';
 const DOCS_URL = `${REPO_URL}/tree/main/docs`;
+const RELEASES_URL = `${REPO_URL}/releases`;
+const VERSION = '0.1.0';
 const CONTACT = 'dev@jancejka.cz';
 
 const COMPOSE = `services:
   giftkeeper:
-    image: ghcr.io/cuchulain/giftkeeper:edge
+    image: ghcr.io/cuchulain/giftkeeper:${VERSION}
     restart: unless-stopped
     ports:
       - "8787:8080"
@@ -93,7 +95,7 @@ const text = {
     steps: [
       {
         title: 'Uložte compose.yaml',
-        body: 'Ukázka výše spustí aplikaci na http://localhost:8787 se zpevněným kontejnerem (read-only, bez capabilities). Tag edge sleduje hlavní větev; jakmile vyjdou verzované release, doporučuji připnout konkrétní verzi.',
+        body: `Ukázka výše spustí aplikaci na http://localhost:8787 se zpevněným kontejnerem (read-only, bez capabilities). Image je připnutý na verzi ${VERSION}. Na novější verzi přejdete změnou tagu a příkazem docker compose up -d; přehled verzí a změn je na stránce Releases.`,
       },
       {
         title: 'Spusťte ho',
@@ -168,7 +170,7 @@ const text = {
     steps: [
       {
         title: 'Save compose.yaml',
-        body: 'The example above runs the app at http://localhost:8787 in a hardened container (read-only, no capabilities). The edge tag follows the main branch; once versioned releases are out, pin a specific version.',
+        body: `The example above runs the app at http://localhost:8787 in a hardened container (read-only, no capabilities). The image is pinned to version ${VERSION}. To upgrade, change the tag and run docker compose up -d; versions and changes are listed on the Releases page.`,
       },
       {
         title: 'Start it',
@@ -326,6 +328,7 @@ const ogImage = new URL('/giftkeeper/og.png', Astro.site).href;
         </ul>
         <div class="actions">
           <a class="button" href={DOCS_URL} target="_blank" rel="noopener">{text.docs} ↗</a>
+          <a class="button" href={RELEASES_URL} target="_blank" rel="noopener">Releases ↗</a>
           <a class="button" href={REPO_URL} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </section>
